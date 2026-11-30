@@ -7,8 +7,10 @@ package org.jpeek.graph;
 import java.util.Map;
 import org.cactoos.list.ListOf;
 import org.cactoos.map.MapOf;
+import org.hamcrest.collection.IsCollectionWithSize;
 import org.hamcrest.collection.IsEmptyCollection;
 import org.hamcrest.core.AllOf;
+import org.hamcrest.core.IsEqual;
 import org.jpeek.FakeBase;
 import org.jpeek.skeleton.Skeleton;
 import org.junit.jupiter.api.Test;
@@ -81,6 +83,20 @@ final class XmlGraphTest {
                     )
                 )
             )
+        ).affirm();
+    }
+
+    @Test
+    void buildsNodesOnlyForTheRequestedClass() {
+        new Assertion<>(
+            "Must not build nodes for methods of other classes in the skeleton",
+            new XmlGraph(
+                new Skeleton(
+                    new FakeBase(XmlGraphTest.CLASS_NAME, "Bar")
+                ),
+                "", XmlGraphTest.CLASS_NAME
+            ).nodes(),
+            new IsCollectionWithSize<>(new IsEqual<>(5))
         ).affirm();
     }
 
