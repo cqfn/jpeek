@@ -65,7 +65,10 @@ public final class XmlGraph implements Graph {
                 ).asString()
             ),
             skeleton.xml().nodes(
-                "//methods/method[@ctor='false' and @abstract='false']"
+                new FormattedText(
+                    "//package[@id='%s']/class[@id='%s']//methods/method[@ctor='false' and @abstract='false']",
+                    pname, cname
+                ).toString()
             )
         );
         final Map<String, Node> byname = new MapOf<>(
